@@ -5,7 +5,6 @@
   "automergeType": "pr",
   "automerge": true,
   "labels": ["dependencies"],
-  "separateMultipleMajor": true,
   "packageRules": [
     {
       "description": "add jenkins changelog url, separate multiple minor and minimum release age",
@@ -13,6 +12,14 @@
       "minimumReleaseAge": "30 days",
       "changelogUrl": "https://jenkins.io/changelog-stable",
       "separateMultipleMinor": true
+    },
+    {
+      "description": "separate multiple major gitea plugin and plugin parent pom updates",
+      "matchDepNames": [
+        "org.jenkins-ci.plugins:gitea",
+        "org.jenkins-ci.plugins:plugin"
+      ],
+      "separateMultipleMajor": true
     },
     {
       "description": "bump revision for major update",
