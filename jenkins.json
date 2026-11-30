@@ -14,6 +14,11 @@
       "separateMultipleMinor": true
     },
     {
+      "description": "separate multiple major gitea plugin updates",
+      "matchDepNames": ["org.jenkins-ci.plugins:gitea"],
+      "separateMultipleMajor": true
+    },
+    {
       "description": "bump revision for major update",
       "matchFileNames": ["pom.xml"],
       "matchUpdateTypes": ["major", "minor"],
