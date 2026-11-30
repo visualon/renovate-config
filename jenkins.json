@@ -44,7 +44,7 @@
   ],
   "customManagers": [
     {
-      "description": "update jenkins baseline to only `<major>.<minor>.3` versions",
+      "description": "update jenkins baseline to LTS lines (`<major>.<minor>` from any `<major>.<minor>.<patch>` release)",
       "customType": "regex",
       "managerFilePatterns": "pom.xml",
       "matchStrings": [
@@ -53,7 +53,7 @@
       "depNameTemplate": "jenkins",
       "packageNameTemplate": "jenkinsci/jenkins",
       "datasourceTemplate": "github-tags",
-      "extractVersionTemplate": "^jenkins-(?<version>\\d+\\.\\d+)\\.3$"
+      "extractVersionTemplate": "^jenkins-(?<version>\\d+\\.\\d+)\\.\\d+$"
     }
   ]
 }
