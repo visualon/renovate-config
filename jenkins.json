@@ -14,8 +14,11 @@
       "separateMultipleMinor": true
     },
     {
-      "description": "separate multiple major gitea plugin updates",
-      "matchDepNames": ["org.jenkins-ci.plugins:gitea"],
+      "description": "separate multiple major gitea plugin and plugin parent pom updates",
+      "matchDepNames": [
+        "org.jenkins-ci.plugins:gitea",
+        "org.jenkins-ci.plugins:plugin"
+      ],
       "separateMultipleMajor": true
     },
     {
