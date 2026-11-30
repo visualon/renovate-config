@@ -8,10 +8,11 @@
   "separateMultipleMajor": true,
   "packageRules": [
     {
-      "description": "add jenkins changelog url and minimum release age",
+      "description": "add jenkins changelog url, separate multiple minor and minimum release age",
       "matchDepNames": ["jenkins"],
       "minimumReleaseAge": "30 days",
-      "changelogUrl": "https://jenkins.io/changelog-stable"
+      "changelogUrl": "https://jenkins.io/changelog-stable",
+      "separateMultipleMinor": true
     },
     {
       "description": "bump revision for major update",
