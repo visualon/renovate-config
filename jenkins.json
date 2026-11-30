@@ -5,12 +5,19 @@
   "automergeType": "pr",
   "automerge": true,
   "labels": ["dependencies"],
+  "customDatasources": {
+    "jenkins-lts": {
+      "defaultRegistryUrlTemplate": "https://raw.githubusercontent.com/jenkins-infra/jenkins.io/master/content/_data/changelogs/lts.yml",
+      "format": "yaml",
+      "transformTemplates": [
+        "($getMinor:=function($v){$number($split($v,'.')[1])};$getLine:=function($v){$join($split($v,'.')[[0..1]],'.')};$versions:=$.version;$lines:=$sort($distinct($map($versions,$getMinor)));$max:=$lines[$count($lines)-3];$baselines:=$distinct($map($filter($versions,function($v){$getMinor($v)<=$max}),$getLine));{\"releases\":[$map($baselines,function($v){{\"version\":$v}})],\"sourceUrl\":\"https://github.com/jenkinsci/jenkins\",\"changelogUrl\":\"https://www.jenkins.io/changelog-stable/\",\"homepage\":\"https://www.jenkins.io/\"})"
+      ]
+    }
+  },
   "packageRules": [
     {
-      "description": "add jenkins changelog url, separate multiple minor and minimum release age",
+      "description": "separate multiple minor jenkins baseline updates",
       "matchDepNames": ["jenkins"],
-      "minimumReleaseAge": "30 days",
-      "changelogUrl": "https://jenkins.io/changelog-stable",
       "separateMultipleMinor": true
     },
     {
@@ -43,16 +50,14 @@
   ],
   "customManagers": [
     {
-      "description": "update jenkins baseline to only `<major>.<minor>.3` versions",
+      "description": "update jenkins baseline to the LTS line two lines behind the current LTS",
       "customType": "regex",
       "managerFilePatterns": "pom.xml",
       "matchStrings": [
         "<jenkins.baseline>(?<currentValue>.+?)</jenkins.baseline>"
       ],
       "depNameTemplate": "jenkins",
-      "packageNameTemplate": "jenkinsci/jenkins",
-      "datasourceTemplate": "github-tags",
-      "extractVersionTemplate": "^jenkins-(?<version>\\d+\\.\\d+)\\.3$"
+      "datasourceTemplate": "custom.jenkins-lts"
     }
   ]
 }

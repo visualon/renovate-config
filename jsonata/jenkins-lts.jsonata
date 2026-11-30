@@ -1,0 +1,9 @@
+(
+  $getMinor:=function($v){$number($split($v,'.')[1])};
+  $getLine:=function($v){$join($split($v,'.')[[0..1]],'.')};
+  $versions:=$.version;
+  $lines:=$sort($distinct($map($versions,$getMinor)));
+  $max:=$lines[$count($lines)-3];
+  $baselines:=$distinct($map($filter($versions,function($v){$getMinor($v)<=$max}),$getLine));
+  {"releases":[$map($baselines,function($v){{"version":$v}})],"sourceUrl":"https://github.com/jenkinsci/jenkins","changelogUrl":"https://www.jenkins.io/changelog-stable/","homepage":"https://www.jenkins.io/"}
+)
