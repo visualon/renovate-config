@@ -2,5 +2,5 @@
   $getMinor:=function($v){$number($split($v,'.')[1])};
   $lines:=$sort($distinct($.version.$getMinor($)));
   $max:=$lines[$count($lines)-3];
-  {"releases":[$[$getMinor(version)<=$max].{"version":version}],"sourceUrl":"https://github.com/jenkinsci/jenkins","homepage":"https://www.jenkins.io/changelog-stable/"}
+  {"releases":[$[$getMinor(version)<=$max].{"version":version}],"sourceUrl":"https://github.com/jenkinsci/jenkins","changelogUrl":"https://www.jenkins.io/changelog-stable/","homepage":"https://www.jenkins.io/"}
 )
