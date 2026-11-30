@@ -7,11 +7,12 @@
   "labels": ["dependencies"],
   "packageRules": [
     {
-      "description": "add jenkins changelog url, separate multiple minor and minimum release age",
+      "description": "add jenkins changelog url, separate multiple minor, minimum release age and limit the baseline to LTS n-2",
       "matchDepNames": ["jenkins"],
       "minimumReleaseAge": "30 days",
       "changelogUrl": "https://jenkins.io/changelog-stable",
-      "separateMultipleMinor": true
+      "separateMultipleMinor": true,
+      "allowedVersions": "<=2.555"
     },
     {
       "description": "separate multiple major gitea plugin and plugin parent pom updates",
