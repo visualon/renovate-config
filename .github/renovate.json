@@ -7,13 +7,6 @@
       "transformTemplates": [
         "($getMinor:=function($v){$v~>$substringAfter('.')~>$substringBefore('.')~>$number};$stable:=$getMinor(data[id='stable'].latest);$isStable:=function($name,$version){$contains($name,/^v\\d+.\\d+$/)and($getMinor($version)<=$stable)};{\"releases\":[data[$isStable(name,latest)].{\"version\":latest~>$substringBefore('+')~>$substringAfter('v')}],\"sourceUrl\":\"https://github.com/k3s-io/k3s\",\"homepage\":\"https://k3s.io/\"})"
       ]
-    },
-    "jenkins-lts": {
-      "defaultRegistryUrlTemplate": "https://raw.githubusercontent.com/jenkins-infra/jenkins.io/master/content/_data/changelogs/lts.yml",
-      "format": "yaml",
-      "transformTemplates": [
-        "($getMinor:=function($v){$number($split($v,'.')[1])};$lines:=$sort($distinct($.version.$getMinor($)));$max:=$lines[$count($lines)-3];{\"releases\":[$[$getMinor(version)<=$max].{\"version\":version}],\"sourceUrl\":\"https://github.com/jenkinsci/jenkins\",\"changelogUrl\":\"https://www.jenkins.io/changelog-stable/\",\"homepage\":\"https://www.jenkins.io/\"})"
-      ]
     }
   },
   "customManagers": [
@@ -24,25 +17,12 @@
       "depNameTemplate": "k3s",
       "versioningTemplate": "npm",
       "datasourceTemplate": "custom.k3s"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["jenkins.json"],
-      "matchStrings": ["allowedVersions\": \"(?<currentValue><=\\d+\\.\\d+)\""],
-      "depNameTemplate": "jenkins-lts",
-      "versioningTemplate": "npm",
-      "datasourceTemplate": "custom.jenkins-lts"
     }
   ],
   "packageRules": [
     {
       "description": "prepare k3s",
       "matchDatasources": ["custom.k3s"],
-      "rangeStrategy": "replace"
-    },
-    {
-      "description": "keep the jenkins baseline at LTS n-2",
-      "matchDatasources": ["custom.jenkins-lts"],
       "rangeStrategy": "replace"
     }
   ]
