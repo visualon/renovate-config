@@ -122,7 +122,8 @@
         "**/helm-charts/**",
         "**/helm/**",
         "code.forgejo.org/forgejo-helm/forgejo",
-        "ghcr.io/open-telemetry/opentelemetry-helm-charts/**"
+        "ghcr.io/open-telemetry/opentelemetry-helm-charts/**",
+        "ghcr.io/valkey-io/valkey-helm/**"
       ],
       "commitMessageTopic": "helm chart {{depName}}"
     },
