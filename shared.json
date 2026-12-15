@@ -35,8 +35,7 @@
   },
   "lockFileMaintenance": { "automerge": true },
   "dependencyDashboard": {
-    "pinned": true,
-    "groupByBaseBranch": true
+    "pinned": true
   },
   "packageRules": [
     {
