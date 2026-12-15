@@ -34,6 +34,10 @@
     "artifactError": "always"
   },
   "lockFileMaintenance": { "automerge": true },
+  "dependencyDashboard": {
+    "pinned": true,
+    "groupByBaseBranch": true
+  },
   "packageRules": [
     {
       "description": "Require stability days",
